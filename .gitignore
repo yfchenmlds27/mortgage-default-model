@@ -1,0 +1,8 @@
+# Freddie Mac terms do not allow sharing the data
+sample_*/
+sample_*.zip
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
