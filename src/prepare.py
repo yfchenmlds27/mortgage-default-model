@@ -52,7 +52,8 @@ def outcomes(perf, first_pay):
 def features(o):
     o = o.copy()
     num = ["fico", "mi_pct", "units", "cltv", "dti", "loan_amount", "ltv", "rate", "term", "borrowers"]
-    o[num] = o[num].apply(pd.to_numeric, errors="coerce")
+    for c in num:
+        o[c] = pd.to_numeric(o[c], errors="coerce")
     for c, code in MISSING.items():
         o.loc[o[c].eq(code), c] = np.nan
     o["log_amount"] = np.log(o["loan_amount"])
